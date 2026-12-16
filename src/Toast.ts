@@ -1,11 +1,11 @@
+import type { ToastItem, ToastOptions } from "./types/toast";
 import { isArray, isBlank } from "@daracl/core";
-import { ToastItem, ToastOptions } from "./types/toast";
 
 /* ------------------------------
  * 내부 기본값
  * ------------------------------ */
 let TOAST_IDX = 0;
-declare const APP_VERSION: string
+declare const APP_VERSION: string;
 
 const styleClassMap: Record<string, string> = {
   primary: "dt-primary",
@@ -15,7 +15,6 @@ const styleClassMap: Record<string, string> = {
   warning: "dt-warning",
   danger: "dt-danger",
 };
-
 
 const horizontalPositionStyleClassMap: Record<string, string> = {
   left: "dt-left",
@@ -66,7 +65,7 @@ function toastHiddenElement(): HTMLElement {
     document.body.insertAdjacentHTML(
       "beforeend",
       `<div id="daraclToastHidden" class="daracl-toast-hidden" 
-      style="visibility: visible; width: 0;height: 0;z-index: 1000;"></div>`
+      style="visibility: visible; width: 0;height: 0;z-index: 1000;"></div>`,
     );
 
     hiddenElement = document.getElementById("daraclToastHidden") as HTMLElement;
@@ -79,15 +78,14 @@ function toastHiddenElement(): HTMLElement {
  * Toast 클래스
  * ------------------------------ */
 export class Toast {
-  public static VERSION = `${APP_VERSION}`
+  public static VERSION = `${APP_VERSION}`;
   private options: Required<ToastOptions>;
   private toastWrapperElement: HTMLElement;
   private viewItemCount = 0;
 
   constructor(options: ToastOptions | string) {
-
-    if(isBlank(options)){
-      return ; 
+    if (isBlank(options)) {
+      return;
     }
 
     if (typeof options === "string") {
@@ -100,11 +98,11 @@ export class Toast {
     const wrapper = document.createElement("div");
 
     const horizontalClass =
-      horizontalPositionStyleClassMap[this.options.position.horizontal] ||
-      horizontalPositionStyleClassMap.right;
+      horizontalPositionStyleClassMap[this.options.position.horizontal]
+      || horizontalPositionStyleClassMap.right;
     const verticalClass =
-      verticalPositionStyleClassMap[this.options.position.vertical] ||
-      verticalPositionStyleClassMap.top;
+      verticalPositionStyleClassMap[this.options.position.vertical]
+      || verticalPositionStyleClassMap.top;
 
     wrapper.className = `daracl-toast-wrapper ${horizontalClass} ${verticalClass} dt-${TOAST_IDX}`;
 
@@ -158,7 +156,7 @@ export class Toast {
       this.toastWrapperElement.appendChild(toastElement);
     }
 
-    const timeout = window.setTimeout(() => this.hide(toastElement), (item.duration||3) * 1000);
+    const timeout = window.setTimeout(() => this.hide(toastElement), (item.duration || 3) * 1000);
     (toastElement as any).timer = timeout;
 
     const closeBtn = toastElement.querySelector(".dt-close");
@@ -193,7 +191,7 @@ export class Toast {
           duration: viewItem.duration ?? this.options.duration,
           textColor: viewItem.textColor ?? this.options.textColor,
         },
-        viewItem
+        viewItem,
       );
 
       this.addItem(viewItem);

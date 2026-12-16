@@ -1,4 +1,3 @@
-
 export interface ToastItem {
   title?: string;
   text?: string;
@@ -6,7 +5,7 @@ export interface ToastItem {
   textColor?: string;
   enableProgress?: boolean;
   duration?: number;
-  style?: "primary" | "secondary" | "info" | "success" | "warning" | "danger"| "" |undefien;
+  style?: "primary" | "secondary" | "info" | "success" | "warning" | "danger" | "" | undefien;
 }
 
 export interface ToastOptions {

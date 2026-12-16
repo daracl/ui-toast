@@ -1,6 +1,6 @@
-import { defineConfig } from 'vite';
 import path from 'path';
-import { commonConfig, MODULE_NAME, createAssetFileNames } from './vite.common.js';
+import { defineConfig } from 'vite';
+import { commonConfig, createAssetFileNames, MODULE_NAME } from './vite.common.js';
 
 export default defineConfig(({ mode }) => {
   const isProd = mode === 'production';
@@ -18,19 +18,18 @@ export default defineConfig(({ mode }) => {
         entry: path.resolve(__dirname, 'src/index.umd.ts'),
         name: 'Daracl',
         formats: ['umd'],
-        fileName:(format) => {
+        fileName: (format) => {
           if (format === 'umd') {
-            return isProd ? `${MODULE_NAME}.min.umd.js` : `${MODULE_NAME}.umd.js`
+            return isProd ? `${MODULE_NAME}.min.umd.js` : `${MODULE_NAME}.umd.js`;
           }
           return `${MODULE_NAME}.js`;
-        }
+        },
       },
       rollupOptions: {
         output: {
-          assetFileNames: createAssetFileNames(isProd)
+          assetFileNames: createAssetFileNames(isProd),
         },
       },
     },
   };
 });
-

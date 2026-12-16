@@ -23,7 +23,9 @@ Latest ✔ | Latest ✔ | Latest ✔ | Latest ✔ | Latest ✔ |   ie 11 > |
 
 # build
 ```
-npm run build
+pnpm install
+pnpm run build
+pnpm lint        # ESLint + Stylelint (@daracl/lint-config). 자동 수정은 pnpm lint:fix
 
 ```
 

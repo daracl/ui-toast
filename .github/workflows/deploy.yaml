@@ -17,24 +17,34 @@ jobs:
     steps:
       # github action에서 NodeJS 세팅을 위한 actions/setup-node@v2 action을 사용
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v5
 
+      # Node 를 먼저 준비하고 pnpm 을 설치한다(pnpm/action-setup v6 권장 순서).
+      # setup-node 는 packageManager(pnpm) 를 보고 캐시를 켜는데 그 시점에는 pnpm 이 없어 실패하므로 끄고,
+      # pnpm store 캐시는 pnpm/action-setup 의 cache 로 한다.
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v5
         with:
-          node-version: 16
+          node-version: '24'
+          package-manager-cache: false
 
-      # yarn을 사용하기에 yarn을 global install
+      # pnpm 버전은 package.json 의 packageManager 를 따른다
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
       - name: Install dependencies
-        run: |
-          echo "Installing dependencies"
-          npm install -g yarn
-          yarn install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm run typecheck
 
       - name: Build
-        run: |
-          echo "Building Node.js project"
-          npm run build
+        run: pnpm run build
 
       - name: Create ZIP file
         run: zip -r dist.zip ./dist
@@ -67,4 +77,5 @@ jobs:
         run: |
           echo "//registry.npmjs.org/:_authToken=${NPM_DEPLOY_TOKEN}" >> ~/.npmrc
           echo "Publishing to npm"
-          npm publish
+          # 위에서 빌드했으므로 prepack 의 중복 빌드를 생략한다
+          npm publish --ignore-scripts

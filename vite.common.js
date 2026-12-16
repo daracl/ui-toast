@@ -8,7 +8,6 @@ const topBanner = `/*!
 * Licensed ${packageJson.license}
 */`;
 
-
 const moduleName = 'daracl.toast';
 
 export const MODULE_NAME = moduleName;
@@ -40,7 +39,7 @@ export const commonConfig = {
   server: {
     host: '0.0.0.0',
     port: 4175,
-    open: "/uitest/index.html",
+    open: '/uitest/index.html',
     watch: {
       ignored: ['!**/src/**'],
     },

@@ -63,4 +63,8 @@
 
 <!-- ui-common-harness:custom-start -->
 (여기에 이 프로젝트에만 해당하는 규칙을 적는다. 이 구역은 하네스를 다시 적용해도 유지된다.)
+
+- **패키지 매니저는 pnpm** 이다(`packageManager`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`). 위 템플릿 구역의 `npm run ...` 은 `pnpm run ...` 으로 읽는다. `npm install` / `yarn` 을 쓰지 않는다. CI 는 `pnpm install --frozen-lockfile` 이므로 의존성을 바꾸면 lockfile 도 같이 갱신한다. vite, sass 는 이제 이 폴더에 설치된다(`--tools-from` 불필요).
+- **lint / 포맷**: `pnpm lint`(ESLint + Stylelint, 공통 규칙은 `@daracl/lint-config`), 자동 수정은 `pnpm lint:fix`, 타입 검사는 `pnpm run typecheck`. Prettier 는 쓰지 않는다(위 "코드 스타일" 의 Prettier 설정은 없어졌다). 포맷은 `eslint.config.mjs` 의 `format`(2칸 · 큰따옴표 · 세미콜론 · 여러 줄 끝 쉼표)을 따르고, 루트 설정 파일(`vite.*.js`)만 작은따옴표다. `style/` 의 `word-wrap`, 6자리 색상값은 출력 CSS 를 유지하려고 규칙을 꺼 둔 것이다(`stylelint.config.mjs`).
+- `pnpm test`(jest), `pnpm run pwtest`(playwright), `pnpm run docs:gen`(typedoc)은 스크립트만 있고 테스트 파일 / 도구가 없다. 준비된 검증으로 보지 않는다.
 <!-- ui-common-harness:custom-end -->
