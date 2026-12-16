@@ -12,6 +12,4 @@ trustPolicyExclude:
 # 설치 스크립트 실행을 허용하는 패키지
 allowBuilds:
   "@parcel/watcher": true
-  # 후원 안내만 출력하는 postinstall 이라 실행하지 않는다
-  core-js: false
   esbuild: true

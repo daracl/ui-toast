@@ -1,8 +1,7 @@
 import path from 'path';
-import banner from 'vite-plugin-banner';
 import packageJson from './package.json';
 
-const topBanner = `/*!
+export const topBanner = `/*!
 * ${packageJson.name} v${packageJson.version}
 * Copyright 2023-${new Date().getUTCFullYear()} darainfo;
 * Licensed ${packageJson.license}
@@ -15,7 +14,7 @@ export const MODULE_NAME = moduleName;
 /** 공통 asset 설정 */
 export const createAssetFileNames = (isProd) => {
   return (assetInfo) => {
-    if (assetInfo.name.endsWith('.css')) {
+    if ((assetInfo.names ?? [assetInfo.name]).some((name) => name?.endsWith('.css'))) {
       return isProd ? `${MODULE_NAME}.min.[ext]` : `${MODULE_NAME}.[ext]`;
     }
     return 'assets/[name].[ext]';
@@ -23,6 +22,9 @@ export const createAssetFileNames = (isProd) => {
 };
 
 export const commonConfig = {
+  // Vite 기본값(none)이 Rollup 배너까지 제거하지 않도록 배포 라이선스를 보존한다.
+  esbuild: { legalComments: 'inline' },
+
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
@@ -31,13 +33,16 @@ export const commonConfig = {
     extensions: ['.js', '.jsx', '.ts', '.tsx'],
   },
 
-  plugins: [banner(topBanner)],
-
   define: {
     APP_VERSION: JSON.stringify(packageJson.version),
   },
+
+  preview: { host: '127.0.0.1' },
+
+  // 개발 서버는 이 PC 에서만 접근한다. (0.0.0.0 은 같은 네트워크에 소스를 노출한다)
   server: {
-    host: '0.0.0.0',
+    fs: { strict: true, allow: [__dirname] },
+    host: '127.0.0.1',
     port: 4175,
     open: '/uitest/index.html',
     watch: {

@@ -12,6 +12,7 @@
     <div style="padding-top: 80px">
       <div class="toast-button">
         <button type="button" onclick="addItem()">Add</button>
+        <button type="button" onclick="addUnsafe()">외부 입력 (sanitize 확인)</button>
       </div>
     </div>
 
@@ -43,6 +44,10 @@
 <script>
   function addItem() {
     toastObj.show({ text: document.getElementById("toastMessage").value, style: "info" });
+  }
+  // 페이로드가 실행되면 제목이 바뀐다. 기본 설정에서는 굵은 글씨만 남고 img · 링크의 스크립트는 제거된다.
+  function addUnsafe() {
+    toastObj.show({ title: "<b>sanitize</b>", text: '<img src=x onerror="document.title=\'XSS\'"><b>굵은 글씨</b> <a href="javascript:document.title=\'XSS\'">링크</a>', textColor: 'red;"><img src=x onerror="document.title=\'XSS\'">', style: "danger", duration: 10 });
   }
   var toastObj;
   function toastView() {

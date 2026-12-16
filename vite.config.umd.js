@@ -1,6 +1,6 @@
 import path from 'path';
 import { defineConfig } from 'vite';
-import { commonConfig, createAssetFileNames, MODULE_NAME } from './vite.common.js';
+import { commonConfig, createAssetFileNames, MODULE_NAME, topBanner } from './vite.common.js';
 
 export default defineConfig(({ mode }) => {
   const isProd = mode === 'production';
@@ -27,6 +27,7 @@ export default defineConfig(({ mode }) => {
       },
       rollupOptions: {
         output: {
+          banner: topBanner,
           assetFileNames: createAssetFileNames(isProd),
         },
       },

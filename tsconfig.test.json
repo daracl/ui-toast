@@ -1,0 +1,16 @@
+{
+  // jest(ts-jest) 전용. 테스트는 Node 에서 CommonJS 로 실행하고, package.json 의 exports(@daracl/core/utils)를 해석해야 하므로 node16 을 쓴다.
+  "include": ["src/**/*.ts", "test/**/*.ts"],
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "types": ["jest", "node"]
+  }
+}

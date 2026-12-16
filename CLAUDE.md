@@ -66,5 +66,9 @@
 
 - **패키지 매니저는 pnpm** 이다(`packageManager`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`). 위 템플릿 구역의 `npm run ...` 은 `pnpm run ...` 으로 읽는다. `npm install` / `yarn` 을 쓰지 않는다. CI 는 `pnpm install --frozen-lockfile` 이므로 의존성을 바꾸면 lockfile 도 같이 갱신한다. vite, sass 는 이제 이 폴더에 설치된다(`--tools-from` 불필요).
 - **lint / 포맷**: `pnpm lint`(ESLint + Stylelint, 공통 규칙은 `@daracl/lint-config`), 자동 수정은 `pnpm lint:fix`, 타입 검사는 `pnpm run typecheck`. Prettier 는 쓰지 않는다(위 "코드 스타일" 의 Prettier 설정은 없어졌다). 포맷은 `eslint.config.mjs` 의 `format`(2칸 · 큰따옴표 · 세미콜론 · 여러 줄 끝 쉼표)을 따르고, 루트 설정 파일(`vite.*.js`)만 작은따옴표다. `style/` 의 `word-wrap`, 6자리 색상값은 출력 CSS 를 유지하려고 규칙을 꺼 둔 것이다(`stylelint.config.mjs`).
-- `pnpm test`(jest), `pnpm run pwtest`(playwright), `pnpm run docs:gen`(typedoc)은 스크립트만 있고 테스트 파일 / 도구가 없다. 준비된 검증으로 보지 않는다.
+- **테스트**: `pnpm test`(jest + ts-jest + jsdom, `test/`, 설정은 `jest.config.js` · `tsconfig.test.json`). `pnpm run pwtest`(playwright), `pnpm run docs:gen`(typedoc)은 스크립트만 있고 도구가 없다. 준비된 검증으로 보지 않는다.
+- **HTML 처리**: DOM 은 `createElement` 로 만든다. 문자열 HTML 은 `Toast#appendHtml` 한 곳에서만 넣고(`test/security.test.ts` 가 검사), title · text 는 `@daracl/core/utils` 의 `sanitizeHtml` 을 거친다. `textColor` · `duration` 은 CSSOM(`style.color`, `style.animationDuration`)으로만 쓴다. `sanitize` 옵션은 README "HTML 보안".
+- **의존성**: 런타임 `dependencies` 는 `@daracl/ui-style` 만, `@daracl/core` 는 peerDependency. 빌드 도구(typescript, vite 등)를 `dependencies` 에 넣지 않는다 (0.0.10 은 esbuild · typescript 가 런타임 의존이라 소비 앱에 설치됐다). ESM/CJS 는 `@daracl/core/utils` 를 external, UMD 는 번들.
+- **빌드 파일 복사**는 `scripts/build-files.mjs` 가 한다 (cpx · rimraf 를 쓰지 않는다). `build.js` 는 쓰이지 않는 예전 esbuild 스크립트다.
+- **워크플로**: `ci.yml`(검증, 배포 안 함) · `publish-npm.yml`(version 이 바뀐 push 만 배포, OIDC) · `release.yml`(GitHub Release). 설정은 `docs/NPM_PUBLISH.md`, 보안 점검 기록은 `docs/security/security-audit.md`.
 <!-- ui-common-harness:custom-end -->

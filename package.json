@@ -1,6 +1,6 @@
 {
   "name": "@daracl/toast",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "sideEffects": [
     "src/global.ts",
     "*.scss"
@@ -49,40 +49,36 @@
     "dist",
     "style"
   ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "editor.formatOnSave": true,
   "[javascript]": {
     "editor.formatOnSave": false
   },
   "peerDependencies": {
-    "@daracl/core": "^0.0.13"
+    "@daracl/core": "^0.0.15"
   },
   "dependencies": {
-    "@daracl/ui-style": "^0.0.8",
-    "esbuild": "^0.18.11",
-    "typescript": "5.6.3"
+    "@daracl/ui-style": "^0.0.8"
   },
   "devDependencies": {
     "@daracl/core": "^0.0.15",
     "@daracl/lint-config": "0.0.7",
-    "@types/jest": "^29.5.1",
+    "@types/jest": "^29.5.14",
     "@types/node": "^20.1.0",
-    "babel-loader": "^8.3.0",
-    "babel-plugin-dynamic-import-webpack": "^1.1.0",
-    "babel-plugin-lodash": "^3.3.4",
-    "cpx": "^1.5.0",
-    "css-loader": "^6.8.1",
-    "css-minimizer-webpack-plugin": "^5.0.1",
     "eslint": "10.6.0",
-    "html-webpack-plugin": "^5.5.3",
     "jest": "^29.0.0",
-    "mini-css-extract-plugin": "^2.7.6",
-    "rollup-plugin-postcss": "^4.0.2",
-    "rollup-plugin-visualizer": "^6.0.3",
-    "sass": "^1.80.2",
+    "jest-environment-jsdom": "^29.7.0",
+    "sass": "^1.107.0",
     "stylelint": "18.2.0",
-    "ts-node": "^10.9.1",
-    "vite": "^5.4.0",
-    "vite-plugin-banner": "^0.7.1"
+    "ts-jest": "^29.4.6",
+    "typescript": "5.6.3",
+    "vite": "~7.3.7"
   },
   "scripts": {
     "prepack": "pnpm run build",
@@ -97,15 +93,17 @@
     "dts:gen": "tsc src/index.ts --declaration --emitDeclarationOnly --outDir dist",
     "test": "jest",
     "pwtest": "playwright test",
-    "clean:unmin": "rimraf dist/unmin",
-    "copy-html": "cpx \"public/index.html\" dist",
-    "copy-unmin": "cpx \"dist/unmin/**.*\" dist",
-    "copy-dts": "cpx \"src/**/*.d.ts\" dist",
+    "clean:unmin": "node scripts/build-files.mjs clean-unmin",
+    "copy-html": "node scripts/build-files.mjs html",
+    "copy-unmin": "node scripts/build-files.mjs unmin",
+    "copy-dts": "node scripts/build-files.mjs dts",
     "typecheck": "tsc --noEmit",
     "lint": "pnpm run --parallel --no-bail \"/^lint:(code|styles)$/\"",
     "lint:fix": "pnpm run --parallel --no-bail \"/^lint:(code|styles)$/\" --fix",
     "lint:code": "eslint .",
-    "lint:styles": "stylelint \"style/**/*.scss\""
+    "lint:styles": "stylelint \"style/**/*.scss\"",
+    "audit:security": "pnpm audit --prod",
+    "audit:security:all": "pnpm audit"
   },
   "packageManager": "pnpm@12.28.0",
   "browserslist": {

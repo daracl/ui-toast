@@ -1,0 +1,58 @@
+# 품질 게이트 : build · typecheck · lint · test · 의존성 audit
+# 배포(publish-npm.yml)와 분리한다. 이 워크플로는 배포하지 않는다.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      # Node 를 먼저 준비하고 pnpm 을 설치한다(pnpm/action-setup v6 권장 순서).
+      # setup-node 는 packageManager(pnpm) 를 보고 캐시를 켜는데 그 시점에는 pnpm 이 없어 실패하므로 끄고,
+      # pnpm store 캐시는 pnpm/action-setup 의 cache 로 한다.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      # pnpm 버전은 package.json 의 packageManager 를 따른다
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm run typecheck
+
+      - name: Unit / integration / security tests
+        run: pnpm exec jest --runInBand --ci
+
+      - name: Build
+        run: pnpm run build
+
+      # 런타임 의존성(배포 패키지에 포함되는 것)의 high 이상 취약점은 실패로 처리한다.
+      - name: Dependency audit (runtime)
+        run: pnpm audit --prod --audit-level=high
+
+      # 개발 도구 의존성은 보고만 한다. (결과는 docs/security/security-audit.md 참고)
+      - name: Dependency audit (all, report only)
+        run: pnpm audit || true

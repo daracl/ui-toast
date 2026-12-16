@@ -1,7 +1,6 @@
 import path from 'path';
-import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig } from 'vite';
-import { commonConfig, createAssetFileNames } from './vite.common.js';
+import { commonConfig, createAssetFileNames, topBanner } from './vite.common.js';
 
 export default defineConfig(({ mode }) => {
   const isProd = mode === 'production';
@@ -38,25 +37,16 @@ export default defineConfig(({ mode }) => {
           propertyReadSideEffects: false,
           tryCatchDeoptimization: false,
         },
-        external: [
-          '@daracl/core',
-        ],
-        // plugins: isProd ? [terser()] : [],
+        // peerDependencies 의 @daracl/core 는 번들하지 않는다. UMD 는 번들한다.
+        external: ['@daracl/core', '@daracl/core/utils'],
         output: {
+          banner: topBanner,
           extend: true,
           assetFileNames: createAssetFileNames(isProd),
           globals: {
             '@daracl/core': 'Daracl',
           },
         },
-        plugins: [
-          visualizer({
-            filename: 'bundle-report.html',
-            open: true, // 자동으로 브라우저에서 보고서 열기
-            gzipSize: true,
-            brotliSize: true,
-          }),
-        ],
       },
     },
   };

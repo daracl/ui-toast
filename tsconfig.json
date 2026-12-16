@@ -11,7 +11,7 @@
     "strict": true,
     "strictPropertyInitialization": false,
     "lib": ["dom", "dom.iterable", "esnext"],
-    "moduleResolution": "node" /* Specify how TypeScript looks up a file from a given module specifier. */,
+    "moduleResolution": "bundler" /* package.json 의 exports(@daracl/core/utils)를 해석한다. */,
     "baseUrl": "." /* Specify the base directory to resolve non-relative module names. */,
     "rootDir": "src", 
     "outDir": "./dist/",

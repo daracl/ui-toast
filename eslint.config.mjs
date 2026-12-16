@@ -26,7 +26,7 @@ export default daracl(
   },
   // CommonJS 로 작성한 예전 esbuild 스크립트
   {
-    files: ['build.js'],
+    files: ['build.js', 'test/__mocks__/**'],
     languageOptions: { sourceType: 'commonjs' },
     rules: { '@stylistic/quotes': ['error', 'double', { avoidEscape: true }] },
   },

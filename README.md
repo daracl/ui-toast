@@ -26,6 +26,7 @@ Latest ✔ | Latest ✔ | Latest ✔ | Latest ✔ | Latest ✔ |   ie 11 > |
 pnpm install
 pnpm run build
 pnpm lint        # ESLint + Stylelint (@daracl/lint-config). 자동 수정은 pnpm lint:fix
+pnpm test        # jest + jsdom (test/)
 
 ```
 
@@ -58,6 +59,7 @@ Daracl.toast.create({ items: [{ text: 'awseawefawefawefaweff <br/>asdfwef', titl
 | enableProgress |  프로그래스 바 사용여부 |  true |  |
 | keepInstance |  show 가 끝나도 toast 객체를 유지 <br> toast 객체 하나 생성해서 계속 사용할 경우 사용 |  false | 
 | hideCallback |  hide after callback 함수 |  false |  retrun 값이 false 일경우 toast가 안닫힘
+| sanitize |  title · text 의 HTML 정리 방식 (아래 HTML 보안) |  지정 안 함 | true, false, function |
   
   
 
@@ -65,12 +67,32 @@ Daracl.toast.create({ items: [{ text: 'awseawefawefawefaweff <br/>asdfwef', titl
 # toast item 옵션
 | key | 설명 | 기본값 | 옵션값 |
 |-----|------|-----|-----|
-| title |  제목 |  '' |  |
+| title |  제목. 문자열은 sanitize 된다 |  '' | string, Node |
+| text |  내용. 문자열은 sanitize 된다 |  '' | string, Node |
 | enableCloseButton |  닫기 버튼 활성화여부 |  true |  |
 | style |  백그라운드 스타일 |  'success' | 'primary', 'secondary' , 'info' , 'success' , 'warning' , 'danger' |
 | textColor |  글자 색 |  '#000000' | |
 | enableProgress |  프로그래스 바 사용여부 |  true | |
 
+```
+
+# HTML 보안
+
+toast 의 `title` · `text` 는 오류 메시지나 서버 응답처럼 외부 값이 들어가기 쉬워, 문자열 HTML 을 `@daracl/core` 의 `sanitizeHtml` 로 정리해서 표시한다. 서식 태그(`b`, `br`, `a`, `span` …)는 유지하고 `script` · `iframe` · `form` · `input` · `svg` 등과 `on*` 속성 · `javascript:` URL · `url()` style 은 제거한다.
+
+| sanitize | title · text |
+|-----|-----|
+| 지정 안 함 (기본), `true` | sanitize |
+| `false` | 그대로 (0.0.11 까지의 동작. 신뢰된 값에만 사용) |
+| `(html) => string \| Node` | 지정한 함수 (DOMPurify 등) |
+
+- `textColor` 는 `style.color` 로, `duration` 은 숫자로만 쓴다. HTML 이나 다른 CSS 선언을 넣을 수 없다.
+- `style` · `position` 은 정해진 값만 class 로 쓴다.
+- 글자 그대로 표시하려면 DOM `Node` 를 넘긴다 : `{ text: document.createTextNode(message) }`
+- `@daracl/core` 는 `^0.0.15` 가 필요하다 (peerDependency).
+
+```js
+Daracl.toast.create({ items: [{ title: userName, text: serverMessage }] });
 ```
 
 # 스타일
