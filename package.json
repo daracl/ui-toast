@@ -1,15 +1,15 @@
 {
   "name": "@daracl/toast",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "sideEffects": [
     "src/global.ts",
     "*.scss"
   ],
   "description": "Daracl Toast Message",
   "author": {
-    "name": "darainfo",
+    "name": "daracl",
     "email": "info@daracl.com",
-    "url": "https://www.moaview.com"
+    "url": "https://ui.daracl.com"
   },
   "license": "MIT",
   "keywords": [
@@ -24,14 +24,14 @@
   "main": "./dist/index.cjs",
   "types": "./dist/index.d.ts",
   "module": "./dist/index.js",
-  "homepage": "https://github.com/darainfo/daracl.toast",
+  "homepage": "https://github.com/daracl/ui-toast",
   "bugs": {
-    "url": "https://github.com/darainfo/daracl.toast/issues",
+    "url": "https://github.com/daracl/ui-toast/issues",
     "email": "darainfosys@gmail.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/darainfo/daracl.toast.git"
+    "url": "https://github.com/daracl/ui-toast.git"
   },
   "exports": {
     ".": {
