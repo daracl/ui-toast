@@ -4,6 +4,7 @@ trustPolicy: no-downgrade
 
 minimumReleaseAgeExclude:
   - "@daracl/lint-config"
+  - "@daracl/core@0.0.16"
 
 # @types/node@20 이 요구하는 버전. 이전 버전보다 신뢰 근거(provenance)가 낮게 게시돼 no-downgrade 에 걸린다(ui-grid 와 같은 예외)
 trustPolicyExclude:
