@@ -105,19 +105,5 @@
     "audit:security": "pnpm audit --prod",
     "audit:security:all": "pnpm audit"
   },
-  "packageManager": "pnpm@12.28.0",
-  "browserslist": {
-    "production": [
-      "ie 11",
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "ie 11",
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  }
+  "packageManager": "pnpm@12.28.0"
 }
