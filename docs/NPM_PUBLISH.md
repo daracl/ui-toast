@@ -16,16 +16,18 @@
 
 `pnpm-lock.yaml` 을 커밋하고 `pnpm install --frozen-lockfile` 로 설치하므로 의존성 버전이 재현된다. 의존성을 바꾸면 `pnpm install` 로 lockfile 을 같이 갱신해 커밋한다.
 
+로컬 npm 저장소용 `.npmrc`(`@daracl:registry=http://127.0.0.1:4873/`)가 커밋되어 있어도 `ci.yml` · `publish-npm.yml` 은 설치 전에 지우고 npmjs 에서 받는다. lockfile 은 npmjs 에 게시된 버전으로 만들어야 한다.
+
 ## 권장: Trusted Publishing (OIDC)
 
 토큰을 저장하지 않는 방식이다.
 
 1. npmjs.com 의 `@daracl/toast` 패키지 **Settings → Trusted Publisher** 에서 GitHub Actions 를 선택한다.
-2. organization/user: `darainfo`, repository: `daracl.toast`, workflow filename: `publish-npm.yml` 을 등록한다. environment 는 비워 둔다.
+2. organization/user: `daracl`, repository: `ui-toast`, workflow filename: `publish-npm.yml` 을 등록한다. environment 는 비워 둔다.
 3. GitHub 저장소에서 Actions 를 활성화한다. 저장소 변수 `NPM_AUTH_MODE` 는 생략하거나 `oidc` 로 둔다. `NPM_TOKEN` 은 필요 없다.
 4. 예전 `deploy.yaml` 이 쓰던 `NPM_DEPLOY_TOKEN` secret 은 더 이상 쓰지 않는다. npm 에서 폐기하고 GitHub secret 도 지운다.
 
-- `package.json` 의 `repository.url` 은 실제 저장소(`https://github.com/darainfo/daracl.toast.git`)와 같아야 한다. 저장소를 옮기면 이 값과 Trusted Publisher 등록을 같이 바꾼다.
+- `package.json` 의 `repository.url` 은 실제 저장소(`https://github.com/daracl/ui-toast.git`)와 같아야 한다. 저장소를 옮기면 이 값과 Trusted Publisher 등록을 같이 바꾼다.
 - OIDC 가 실패해도 자동으로 토큰 방식을 재시도하지 않는다.
 - 공식 안내: https://docs.npmjs.com/trusted-publishers/
 

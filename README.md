@@ -89,7 +89,7 @@ toast 의 `title` · `text` 는 오류 메시지나 서버 응답처럼 외부 �
 - `textColor` 는 `style.color` 로, `duration` 은 숫자로만 쓴다. HTML 이나 다른 CSS 선언을 넣을 수 없다.
 - `style` · `position` 은 정해진 값만 class 로 쓴다.
 - 글자 그대로 표시하려면 DOM `Node` 를 넘긴다 : `{ text: document.createTextNode(message) }`
-- `@daracl/core` 는 `^0.0.15` 가 필요하다 (peerDependency).
+- `@daracl/core` 는 `>=0.0.16` 이 필요하다 (peerDependency).
 
 ```js
 Daracl.toast.create({ items: [{ title: userName, text: serverMessage }] });

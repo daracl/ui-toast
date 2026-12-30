@@ -1,6 +1,6 @@
 {
   "name": "@daracl/toast",
-  "version": "0.0.14",
+  "version": "0.0.15",
   "sideEffects": [
     "src/global.ts",
     "*.scss"
@@ -61,13 +61,13 @@
     "editor.formatOnSave": false
   },
   "peerDependencies": {
-    "@daracl/core": "^0.0.15"
+    "@daracl/core": ">=0.0.16"
   },
   "dependencies": {
     "@daracl/ui-style": "^0.0.8"
   },
   "devDependencies": {
-    "@daracl/core": "^0.0.16",
+    "@daracl/core": "0.0.16",
     "@daracl/lint-config": "0.0.7",
     "@types/jest": "^29.5.14",
     "@types/node": "^20.1.0",

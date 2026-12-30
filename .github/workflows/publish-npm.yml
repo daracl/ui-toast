@@ -94,6 +94,10 @@ jobs:
           node --version
           npm --version
           pnpm --version
+      # .npmrc 는 @daracl 패키지를 로컬 npm 저장소(127.0.0.1:4873)에서 받게 하는 개발용 설정이다(ui-grid 와 같은 방식).
+      # CI 에는 그 저장소가 없으므로 있으면 지우고 npmjs 에서 받는다.
+      - name: Remove local registry config
+        run: rm -f .npmrc
       - name: Check that the version is not published yet
         shell: bash
         env:
